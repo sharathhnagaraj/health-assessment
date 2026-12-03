@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Health Assessment</title>
+<meta name="theme-color" content="#FFFFFF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Health Assessment">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="lib/stage.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<div id="viewport"><div id="stage"></div></div>
+
+<!-- data-t = text to translate, data-tp = placeholder to translate (English key from translations.js) -->
+<template id="appExtra">
+  <div id="panel">
+    <div id="pCap"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M3 9 H8 L14 4 V22 L8 17 H3 Z" fill="#9AA7B8"/><path d="M18 8 C21 11 21 15 18 18" stroke="#9AA7B8" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><span id="pCapText"></span></div>
+    <div id="pMain"></div>
+    <div id="pFollow"></div>
+    <div id="pNav">
+      <select id="pLang" aria-label="Language"></select>
+      <button class="nav small" id="bTips"></button>
+      <span class="grow"></span>
+      <button class="nav" id="bBack" data-t="◀ Back">◀ Back</button>
+      <button class="nav" id="bReplay" data-t="⟲ Replay">⟲ Replay</button>
+      <button class="nav primary" id="bNext">Next ▶</button>
+    </div>
+  </div>
+
+  <!-- left column beside the presenter: progress, health tips, privacy, help -->
+  <div id="side">
+    <div class="card" id="progress">
+      <div class="pFor"><span data-t="Answering for">Answering for</span><b id="forWho"></b></div>
+      <ol id="steps"></ol>
+      <div class="pLeft" id="timeLeft"></div>
+    </div>
+    <div id="tip" class="card">
+      <div class="tipHead"><div class="tipIc" id="tipIc"></div>
+        <div><div class="tipKicker" data-t="Health tip">Health tip</div><div class="tipTitle" id="tipTitle"></div></div></div>
+      <div class="tipText" id="tipText"></div>
+      <div class="tipGuide" id="tipGuide">
+        <svg viewBox="0 0 120 120" class="tipRing"><circle cx="60" cy="60" r="52" fill="none" stroke="#FCE8EA" stroke-width="10"/>
+          <circle id="tipArc" cx="60" cy="60" r="52" fill="none" stroke="#F2A900" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" transform="rotate(-90 60 60)"/>
+          <circle id="tipBall" cx="60" cy="60" r="30" fill="#FCE8EA"/></svg>
+        <div><div class="tipGuideText" id="tipGuideText"></div><div class="tipCount" id="tipCount"></div></div>
+      </div>
+      <div class="tipActions">
+        <button class="nav primary small" id="tipTry"></button>
+        <button class="nav small" id="tipOk"></button>
+        <span class="grow"></span>
+        <button class="tipStop" id="tipStop" data-t="Stop tips">Stop tips</button>
+      </div>
+    </div>
+    <span class="grow"></span>
+    <div class="card badge"><svg width="34" height="34" viewBox="0 0 34 34"><path d="M10 15 V11 A7 7 0 0 1 24 11 V15" fill="none" stroke="#34405A" stroke-width="3.5" stroke-linecap="round"/><rect x="6" y="14" width="22" height="16" rx="4" fill="#1E8E5A"/><circle cx="17" cy="21" r="2.6" fill="#fff"/></svg>
+      <span data-t="Your answers are private and secure.">Your answers are private and secure.</span></div>
+    <button class="helpBtn" id="bHelp"><span aria-hidden="true">☎</span> <span data-t="Need help?">Need help?</span></button>
+  </div>
+
+  <div id="help" class="card">
+    <button class="helpClose" id="helpClose" data-t="Close">Close</button>
+    <div class="helpTitle" data-t="Need help?">Need help?</div>
+    <div class="helpSub" data-t="Call us — toll-free, 24x7">Call us — toll-free, 24x7</div>
+    <a class="helpNum" href="tel:18002707000">1800 270 7000</a>
+    <button class="nav primary" id="bCallBack" data-t="Request a call back">Request a call back</button>
+    <div class="helpDone" id="helpDone" data-t="Call back requested. Our team will see this with your answers.">Call back requested. Our team will see this with your answers.</div>
+  </div>
+
+  <div id="react"></div>
+
+  <div id="setup" class="overlay">
+    <div class="oTitle">Health Assessment</div>
+    <div class="sLangRow"><span class="sLabel" data-t="Choose your language">Choose your language</span><div class="seg" id="sLang"></div></div>
+    <div class="oSub" data-t="Fill in the details and press Start. Our health advisor asks each question aloud — just tap the answer.">Fill in the details and press Start. Our health advisor asks each question aloud — just tap the answer.</div>
+    <div class="sGrid">
+      <label class="sField"><span data-t="Name">Name</span><input id="fName" autocomplete="off" data-tp="Full name"></label>
+      <label class="sField"><span data-t="Proposal / application no.">Proposal / application no.</span><input id="fApp" autocomplete="off" data-tp="Optional"></label>
+      <div class="sField"><span data-t="Gender">Gender</span><div class="seg" data-f="gender"><button data-v="Male" data-t="Male">Male</button><button data-v="Female" data-t="Female">Female</button></div></div>
+      <div class="sField"><span data-t="Marital status">Marital status</span><div class="seg" data-f="marital"><button data-v="Married" data-t="Married">Married</button><button data-v="Unmarried" data-t="Unmarried">Unmarried</button></div></div>
+      <div class="sField wide"><span data-t="Relationship to proposer">Relationship to proposer</span><div class="seg" data-f="relation">
+        <button data-v="Self" data-t="Self">Self</button><button data-v="Spouse" data-t="Spouse">Spouse</button><button data-v="Child" data-t="Child">Child</button><button data-v="Parent" data-t="Parent">Parent</button><button data-v="Other" data-t="Other">Other</button></div></div>
+    </div>
+    <div class="sOpts">
+      <label class="chk"><input type="checkbox" id="fVoice" checked> <span data-t="Voice on">Voice on</span></label>
+      <label class="chk"><input type="checkbox" id="fTips" checked> <span data-t="Show health tips">Show health tips</span></label>
+      <span class="sNote" data-t="Answers stay on this device until they are exported.">Answers stay on this device until they are exported.</span>
+    </div>
+    <div id="sSession"></div>
+    <div id="sInstall"></div>
+    <div class="oActions">
+      <button class="nav" id="bWhy" data-t="▶ Why this matters (30 sec)">▶ Why this matters (30 sec)</button>
+      <span class="grow"></span>
+      <button class="nav" id="bResume" hidden></button>
+      <button class="nav primary big" id="bStart" disabled data-t="Start ▶">Start ▶</button>
+    </div>
+  </div>
+
+  <div id="review" class="overlay">
+    <div class="rHead">
+      <div><div class="oTitle" data-t="Review answers">Review answers</div><div class="oSub" id="rWho"></div></div>
+      <div id="rStats"></div>
+    </div>
+    <div id="rList"></div>
+    <div class="oActions">
+      <button class="nav" id="bCsv">⬇ CSV</button>
+      <button class="nav" id="bJson">⬇ JSON</button>
+      <button class="nav" id="bPrint">🖨 <span data-t="Print / PDF">Print / PDF</span></button>
+      <span class="grow"></span>
+      <button class="nav primary" id="bDone" data-t="Finish ▶">Finish ▶</button>
+    </div>
+  </div>
+</template>
+
+<div id="print"></div>
+<audio id="voice" preload="auto"></audio>
+
+<script src="lib/icons.js"></script>
+<script src="lib/bodymap.js"></script>
+<script src="lib/stage.js"></script>
+<script src="data/questions.js"></script>
+<script src="app.js"></script>
+<script>
+  // Works offline once opened (only when served over https or from localhost, not from a file).
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+</script>
+</body>
+</html>
