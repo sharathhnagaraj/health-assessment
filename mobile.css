@@ -18,7 +18,7 @@ html.mobile #viewport { bottom: auto; height: 100%; }
 .mobile #logo { position: static; height: 30px; width: auto; flex: none; }
 .mobile #tbTitle { display: none; }
 .mobile #tbTools { display: flex; align-items: center; gap: 8px; flex: 0 1 auto; min-width: 0; }
-.mobile #tbProg { position: absolute; left: 0; right: 0; bottom: 0; width: auto; height: 4px; background: #F3D3D7; }
+.mobile #tbProg { position: absolute; left: 0; right: 0; bottom: 0; width: auto; height: 5px; background: #F3D3D7; }
 .mobile #tbFill { background: #C91429; transition: width .4s; }
 .mobile #bTips { width: 40px; height: 40px; padding: 0; border-radius: 12px; font-size: 19px; flex: none;
   display: flex; align-items: center; justify-content: center; }
@@ -26,18 +26,15 @@ html.mobile #viewport { bottom: auto; height: 100%; }
 .mobile #bTips.off { filter: grayscale(1); opacity: .45; }
 .mobile #pLang { height: 40px; font-size: 16px; border-radius: 12px; padding: 0 6px; min-width: 72px; max-width: 116px; flex: 0 1 auto; }
 
-/* ---------- one line under the header: question number, the four steps, time left ---------- */
+/* ---------- one line under the header: question number and time left (the red line under the header is the
+   progress bar; the four numbered steps are left out on phones) ---------- */
 .mobile #mBar { flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 14px 2px; min-height: 24px; }
 .mobile #tbRight { position: static; line-height: 1.25; font-size: 13.5px; font-weight: 700; color: #C91429; white-space: nowrap; }
 .mobile #progress { display: contents; }
 .mobile.ov #progress { display: none !important; }
-.mobile #steps { order: 1; flex: none; flex-direction: row; align-items: center; gap: 4px; margin: 0; }
-.mobile #steps li { flex: none; }
-.mobile #steps li span { display: none; }
-.mobile #steps li i { width: 20px; height: 20px; border-width: 2px; font-size: 10.5px; }
+.mobile #steps { display: none; }
 .mobile .pLeft { order: 2; margin: 0 0 0 auto; font-size: 12px; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
 .mobile .pLeft::before { content: '⏱ '; }
-@media (max-width: 359px) { .mobile #steps { display: none; } }
 /* who the answers are for: in the question card's top corner */
 .mobile #mBubble .pFor { position: absolute; right: 12px; top: 13px; max-width: 42%; flex-direction: row; justify-content: flex-end; font-size: 12px; }
 .mobile .pFor > span { display: none; }

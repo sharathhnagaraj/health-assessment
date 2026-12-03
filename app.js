@@ -715,7 +715,8 @@
   $('bPrint').addEventListener('click', () => {
     const m = cur.member, saved = lang;
     lang = 'en';   // the printed record is in English, like the exports
-    $('print').innerHTML = `<div class="member"><h1>Health Assessment</h1>
+    // the print sheet sits outside the app screen, so it is looked up in the whole page
+    document.getElementById('print').innerHTML = `<div class="member"><h1>Health Assessment</h1>
       <div class="who">${esc([m.name || 'Member', m.appNo && `Application ${m.appNo}`, m.gender, m.marital, `Relationship: ${m.relation}`, `Language: ${D.langs[cur.lang] || 'English'}`].filter(Boolean).join(' · '))}<br>Recorded ${esc(new Date().toLocaleString())}</div>
       <table><tr><th>Q</th><th>Question</th><th>Answer</th><th>Details</th></tr>
       ${QUESTIONS.map((it) => { const x = rowInfo(it); return `<tr class="${x.a === 'Yes' ? 'yes' : ''}"><td>${it.num}</td><td>${esc(it.title.en)}</td><td><b>${esc(x.shown)}</b></td><td>${esc(x.extra)}</td></tr>`; }).join('')}
