@@ -51,7 +51,12 @@ html.mobile #viewport { bottom: auto; height: 100%; }
 .mobile #docTile { position: relative; flex: 1 1 0; min-width: 0; border-radius: 22px; overflow: hidden; border: 1px solid #F3D3D7;
   background: radial-gradient(120% 90% at 38% 78%, #FCE8EA 0%, #FDF3F3 45%, #FFFFFF 78%); }
 .mobile #presenter { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
-.mobile #bodyTile { flex: none; height: 100%; width: auto; aspect-ratio: 26 / 60; border-radius: 22px; padding: 6px 4px; }
+.mobile #docTile, .mobile #bodyTile { box-shadow: 0 6px 18px rgba(201, 20, 41, .07); }
+.mobile .ans { box-shadow: 0 3px 10px rgba(52, 64, 90, .07); }
+.mobile .ans.yes.sel { box-shadow: 0 6px 16px rgba(30, 142, 90, .28); }
+.mobile .ans.no.sel { box-shadow: 0 6px 16px rgba(201, 20, 41, .24); }
+.mobile #bNext:not(:disabled) { box-shadow: 0 6px 16px rgba(201, 20, 41, .22); }
+.mobile #bodyTile { flex: none; height: 100%; width: auto; aspect-ratio: 1 / 2; border-radius: 22px; padding: 3px 2px; }
 .mobile.ov #bodyTile { display: none; }
 
 .mobile #mBubble { position: relative; margin-top: 13px; background: #fff; border: 2px solid #EFC9CE; border-radius: 22px;
@@ -93,6 +98,11 @@ html.mobile #viewport { bottom: auto; height: 100%; }
 .mobile #panel { position: relative; left: auto; top: auto; width: auto; height: auto; flex: none; z-index: 4; box-sizing: border-box;
   border: 0; border-top: 1px solid #F3D3D7; border-radius: 22px 22px 0 0; box-shadow: 0 -8px 24px rgba(52, 64, 90, .10);
   padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 8px; }
+/* while the follow-up boxes are open, the question's title heads the panel (sticky when the panel scrolls) */
+.mobile #panel.fol #pQ { display: flex; align-items: baseline; gap: 8px; position: sticky; top: -10px; z-index: 1; margin: -10px -14px 0;
+  padding: 10px 14px 6px; background: #fff; border-radius: 22px 22px 0 0; border-bottom: 1px solid #F3E3E5; }
+.mobile .pQn { flex: none; font-size: 11.5px; font-weight: 700; letter-spacing: .5px; color: #C91429; background: #FCE8EA; padding: 2px 8px; border-radius: 999px; }
+.mobile .pQt { min-width: 0; font-size: 16px; font-weight: 700; color: #1E1E1E; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .mobile #pCap { position: static; height: 34px; gap: 8px; font-size: 13px; line-height: 1.3; align-items: flex-start; }   /* two lines, fixed: the panel keeps its height as she speaks */
 .mobile #pCap svg { width: 18px; height: 18px; flex: none; }
 .mobile #pCapText { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
@@ -216,14 +226,16 @@ html.mobile #viewport { bottom: auto; height: 100%; }
 /* ---------- keyboard open: drop the header so the box being typed in stays in view ---------- */
 .mobile.kb #topbar, .mobile.kb #mBar { display: none; }
 .mobile.kb #panel { flex: 0 1 auto; min-height: 0; overflow-y: auto; border-radius: 0; }
+.mobile.kb #panel.fol #pCap { display: none; }   /* keyboard up: just the question, the boxes and the buttons */
+.mobile.kb #panel.fol #pQ { border-radius: 0; }
 
 /* ---------- phone turned sideways: question on the left, answers on the right ---------- */
-@media (orientation: landscape) and (max-height: 520px) {
-  #stage.mobile { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 44%); grid-template-rows: auto auto minmax(0, 1fr); }
-  .mobile #topbar { grid-column: 1 / -1; }
-  .mobile #mBar { grid-column: 1; grid-row: 2; }
-  .mobile #mBody { grid-column: 1; grid-row: 3; }
-  .mobile #panel { grid-column: 2; grid-row: 2 / 4; overflow-y: auto; justify-content: flex-end; border-top: 0; border-left: 1px solid #F3D3D7;
-    border-radius: 0; box-shadow: -8px 0 24px rgba(52, 64, 90, .08); }
-  .mobile.ov #mBar, .mobile.ov #mBody { grid-column: 1 / -1; }
-}
+/* (.land is set by app.js when the phone is held sideways) */
+#stage.mobile.land { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 44%); grid-template-rows: auto auto minmax(0, 1fr); }
+.mobile.land #topbar { grid-column: 1 / -1; }
+.mobile.land #mBar { grid-column: 1; grid-row: 2; }
+.mobile.land #mBody { grid-column: 1; grid-row: 3; }
+.mobile.land #panel { grid-column: 2; grid-row: 2 / 4; overflow-y: auto; justify-content: flex-end; border-top: 0; border-left: 1px solid #F3D3D7;
+  border-radius: 0; box-shadow: -8px 0 24px rgba(52, 64, 90, .08); }
+.mobile.land.ov #mBar, .mobile.land.ov #mBody { grid-column: 1 / -1; }
+

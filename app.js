@@ -37,6 +37,7 @@
     // Same elements as the desktop screen, moved to where they belong on a phone.
     $('tbTools').append($('bTips'), $('pLang'));   // no help button on phones
     S.rise = 5;   // words in the card rise only a little as they appear, so they never touch the line below
+    BM.tight = true;   // the body figure fills its tile
     $('mBar').append($('progress'));
     $('mBubble').append(root.querySelector('.pFor'));   // "answering for" sits in the question card's corner
     $('mBar').append($('tip'));
@@ -61,7 +62,11 @@
   // keyboard is open (visualViewport), so the answer panel stays just above the keyboard.
   let appH = innerHeight, fullH = 0, fullW = 0, sceneSmall = false;
   const typingIn = (el) => el && ((el.tagName === 'INPUT' && !['checkbox', 'file', 'button'].includes(el.type)) || el.tagName === 'TEXTAREA');
-  const landscape = () => matchMedia('(orientation: landscape) and (max-height: 520px)').matches;
+  // Sideways = how the phone is held, not the shape of the visible area: an open keyboard makes a phone held upright
+  // look wide and short, and it must keep the upright layout.
+  const held = () => (screen.orientation && screen.orientation.type) ? screen.orientation.type.startsWith('landscape')
+    : typeof window.orientation === 'number' ? Math.abs(window.orientation) === 90 : innerWidth > innerHeight;
+  const landscape = () => root.classList.contains('land');
   // Height of the presenter tile: smaller on short screens, behind the setup and review cards, and when a long
   // question needs the room.
   function sceneH() {
@@ -69,10 +74,10 @@
     const [off, max] = landscape() ? [240, 200] : root.classList.contains('ov') ? [560, 170] : [520, 240];
     return Math.round(clamp(appH - off, 96, max));
   }
-  // A short tile shows her from the waist up, so her face stays a good size.
+  // Her view: head to hips in a short tile, head to mid-thigh in a tall one, with some room around her either way.
   function setScene(h) {
     $('mScene').style.height = h + 'px';
-    const vb = h < 150 ? '40 6 560 440' : '0 0 680 650';
+    const vb = h < 150 ? '30 20 620 560' : '-20 -30 720 700';
     if ($('presenter').getAttribute('viewBox') !== vb) $('presenter').setAttribute('viewBox', vb);
   }
   function fit() {
@@ -85,7 +90,9 @@
       if (innerWidth !== fullW) { fullW = innerWidth; fullH = 0; }   // turned the phone: start again
       fullH = Math.max(fullH, appH);
       // keyboard open: hide the header so the answer box stays in view
-      root.classList.toggle('kb', appH < fullH - 120 && typingIn(document.activeElement));
+      const kb = appH < fullH - 120 && typingIn(document.activeElement);
+      root.classList.toggle('kb', kb);
+      root.classList.toggle('land', held() && innerWidth > innerHeight && innerHeight <= 520 && !kb);
       setScene(sceneH());
       if (run && content.style.height && content.style.height !== 'auto') content.style.height = 'auto';
       return;
@@ -319,7 +326,7 @@
 
   function buildPanel(it) {
     const a = it.answer, main = $('pMain'), follow = $('pFollow');
-    follow.className = ''; follow.innerHTML = '';
+    follow.className = ''; follow.innerHTML = ''; $('panel').classList.remove('fol');
     $('pCapText').textContent = ''; $('pCap').classList.remove('react');
     const r = it.num && cur ? cur.answers[it.num] : null;
     if (a.type === 'yesno') {
@@ -400,7 +407,7 @@
     if (!it.answer || it.answer.type !== 'yesno') return;
     const r = rec(it.num);
     r.answer = v; stamp(r);
-    if (v === 'No') { delete r.when; delete r.treat; delete r.details; }
+    if (v === 'No') { delete r.when; delete r.treat; delete r.details; $('panel').classList.remove('fol'); }
     markYesNo(v); cutSpeech(); save(); refreshNav(); drawProgress();
     if (v === 'Yes' && it.answer.follow) {
       showFollow(it); if (!MOBILE) $('fDet').focus({ preventScroll: true });
@@ -419,7 +426,12 @@
       ${f.treat ? `<div class="f">${T('On treatment now?')}<div class="seg" id="fTreat"><button data-v="Yes">${T('Yes')}</button><button data-v="No">${T('No')}</button></div></div>` : ''}
       <label class="f det">${T('Details')}<input id="fDet" type="text" autocomplete="off" placeholder="${esc(L(f.detail))}"></label>`;
     box.className = 'show';
-    if (MOBILE) { content.style.height = 'auto'; showCard(); }   // the panel just grew: the card scrolls instead of being cut
+    if (MOBILE) {
+      // the question stays in view above the boxes, also while the keyboard covers the rest of the screen
+      $('pQ').innerHTML = `<span class="pQn">Q${it.num}</span><span class="pQt">${esc(L(it.title))}</span>`;
+      $('panel').classList.add('fol');
+      content.style.height = 'auto'; showCard();   // the panel just grew: the card scrolls instead of being cut
+    }
     if ($('fWhen')) { $('fWhen').value = r.when || ''; $('fWhen').addEventListener('input', (e) => { r.when = e.target.value; save(); }); }
     if ($('fTreat')) {
       const mark = () => $('fTreat').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.v === r.treat));
