@@ -380,3 +380,48 @@ html.mobile #viewport { bottom: auto; height: 100%; }
 .mobile .sTab small { font-size: 13px; font-weight: 700; color: #34405A; max-width: 100%; }
 .mobile .sTab small:empty { display: none; }
 .mobile .sTab.add { flex: 0 0 auto; }
+
+/* ---------- smaller answer buttons: the screen is for the question and the boxes ---------- */
+.mobile #panel { padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); gap: 6px; border-radius: 18px 18px 0 0; }
+.mobile #pCap { height: 18px; font-size: 12.5px; align-items: center; }
+.mobile #pCap svg { width: 15px; height: 15px; }
+.mobile #pCapText { -webkit-line-clamp: 1; }
+.mobile #pMain { min-height: 40px; gap: 6px 8px; }
+.mobile .ans { height: 40px; font-size: 17px; border-width: 2.5px; }
+.mobile .pInfo { font-size: 13px; line-height: 1.3; }
+.mobile .nav { height: 38px; padding: 0 12px; font-size: 15px; border-radius: 12px; }
+.mobile #bReplay { width: 40px; font-size: 18px; }
+/* details open: YES / NO, Back and Next share one slim row */
+.mobile.det:not(.land) #pCap { display: none; }
+.mobile.det:not(.land) #panel { flex-direction: row; align-items: center; gap: 6px; }
+.mobile.det:not(.land) #pMain { flex: 1 1 auto; min-width: 0; min-height: 0; flex-wrap: nowrap; gap: 6px; }
+.mobile.det:not(.land) #pMain .pInfo, .mobile.det:not(.land) #pMain .pHint { display: none; }
+.mobile.det:not(.land) .ans { height: 36px; font-size: 15px; flex: 1 1 0; min-width: 48px; border-width: 2px; padding: 0 4px; }
+.mobile.det:not(.land) #pNav { flex: 0 1 auto; min-width: 0; gap: 6px; }
+.mobile.det:not(.land) #pNav .nav { height: 36px; }
+.mobile.det:not(.land) #bReplay { display: none; }
+.mobile.det:not(.land) #bBack { width: 38px; padding: 0; font-size: 0; flex: none; }
+.mobile.det:not(.land) #bBack::before { content: '◀'; font-size: 15px; }
+.mobile.det:not(.land) #bNext { flex: 0 1 auto; min-width: 0; max-width: 150px; padding: 0 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* details header: the question on one line, whose details on one line */
+.mobile.det .dHead { padding-top: 6px; padding-bottom: 6px; }
+.mobile.det .dQt { font-size: 15px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.mobile #dWho { margin-top: 8px; }
+.mobile .forBanner { flex-wrap: nowrap; padding: 6px 10px; gap: 6px; font-size: 15px; border-radius: 10px; white-space: nowrap; }
+.mobile .forBanner span { font-size: 11.5px; flex: none; }
+.mobile .forBanner b { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.mobile .forBanner i { flex: none; font-size: 11px; }
+/* the names: a slimmer strip */
+.mobile #whoCard { padding: 3px 6px 5px; border-radius: 12px; }
+.mobile .whoTop b { font-size: 10.5px; letter-spacing: .4px; }
+.mobile .whoAll { font-size: 12px; min-height: 22px; padding: 0 2px; }
+.mobile #pPeople { gap: 4px; margin-top: 1px; }
+.mobile .ppRow { min-height: 34px; padding-right: 4px; gap: 3px; }
+.mobile label.pp { padding: 2px 0 2px 6px; gap: 5px; }
+.mobile .ppDot { width: 18px; height: 18px; border-width: 2px; }
+.mobile .ppRow.on .ppDot::after { inset: 3px; }
+.mobile .ppN { font-size: 13.5px; }
+.mobile .ppGo { min-height: 30px; min-width: 30px; padding: 0 4px; font-size: 11px; }
+.mobile #mBar { row-gap: 2px; }
+.mobile .whoAll { min-height: 30px; margin: -5px 0; }   /* big enough to tap, without making the strip taller */
+.mobile.kb.det:not(.land) #panel { justify-content: flex-end; }   /* keyboard up: Back and Next on the right, under the thumb */

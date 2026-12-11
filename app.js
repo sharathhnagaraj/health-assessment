@@ -68,7 +68,7 @@
     : typeof window.orientation === 'number' ? Math.abs(window.orientation) === 90 : innerWidth > innerHeight;
   const landscape = () => root.classList.contains('land');
   function sceneH() {
-    if (root.classList.contains('det')) return root.classList.contains('kb') ? 72 : Math.round(clamp(appH - 600, 104, 140));
+    if (root.classList.contains('det')) return root.classList.contains('kb') ? 72 : Math.round(clamp(appH - 640, 80, 130));   // details open: a slim strip, the boxes get the room
     if (sceneSmall) return 96;
     const [off, max] = landscape() ? [240, 200] : root.classList.contains('ov') ? [560, 170] : [520, 240];
     return Math.round(clamp(appH - off, 96, max));

@@ -385,3 +385,9 @@ label.pp:focus-within .ppDot { outline: 3px solid rgba(201, 20, 41, .35); outlin
 .stage.app #sMembers .sField input, .stage.app #sMembers .sField select { height: 44px; font-size: 19px; }
 .stage.app #sMembers .seg button { padding: 8px 16px; }
 .stage.app .sFor { margin-top: 10px; }
+
+/* ---------- smaller answer buttons on desktop ---------- */
+.stage.app .ans { height: 72px; min-width: 160px; font-size: 32px; border-width: 3px; }
+.stage.app .nav { height: 50px; font-size: 21px; padding: 0 20px; border-radius: 14px; }
+.stage.app #pMain { gap: 16px; }
+
