@@ -39,8 +39,12 @@
 
   <!-- left column beside the presenter: progress, health tips, privacy, help -->
   <div id="side">
+    <div class="card" id="whoCard">
+      <div class="whoTop"><b data-t="Answering for">Answering for</b><button class="whoAll" id="whoAll" data-t="Choose all">Choose all</button></div>
+      <div class="whoTip" id="whoTip"></div>
+      <div id="pPeople" role="group"></div>
+    </div>
     <div class="card" id="progress">
-      <div class="pFor"><span data-t="Answering for">Answering for</span><b id="forWho"></b></div>
       <ol id="steps"></ol>
       <div class="pLeft" id="timeLeft"></div>
     </div>
@@ -78,30 +82,45 @@
 
   <div id="react"></div>
 
+  <!-- after a YES: who it is for, then the follow-up questions for each member picked (also Q1's height and weight) -->
+  <div id="det">
+    <div class="dHead" id="dHead"></div>
+    <div id="dWho"></div>
+    <div id="dForms"></div>
+    <div class="dLeft" id="dLeft"></div>
+  </div>
+
   <div id="setup" class="overlay">
-    <div class="oTitle">Health Assessment</div>
-    <div class="sLangRow"><span class="sLabel" data-t="Choose your language">Choose your language</span><div class="seg" id="sLang"></div></div>
-    <div class="oSub" data-t="Fill in the details and press Start. Our health advisor asks each question aloud — just tap the answer.">Fill in the details and press Start. Our health advisor asks each question aloud — just tap the answer.</div>
-    <div class="sGrid">
-      <label class="sField"><span data-t="Name">Name</span><input id="fName" autocomplete="off" data-tp="Full name"></label>
-      <label class="sField"><span data-t="Proposal / application no.">Proposal / application no.</span><input id="fApp" autocomplete="off" data-tp="Optional"></label>
-      <div class="sField"><span data-t="Gender">Gender</span><div class="seg" data-f="gender"><button data-v="Male" data-t="Male">Male</button><button data-v="Female" data-t="Female">Female</button></div></div>
-      <div class="sField"><span data-t="Marital status">Marital status</span><div class="seg" data-f="marital"><button data-v="Married" data-t="Married">Married</button><button data-v="Unmarried" data-t="Unmarried">Unmarried</button></div></div>
-      <div class="sField wide"><span data-t="Relationship to proposer">Relationship to proposer</span><div class="seg" data-f="relation">
-        <button data-v="Self" data-t="Self">Self</button><button data-v="Spouse" data-t="Spouse">Spouse</button><button data-v="Child" data-t="Child">Child</button><button data-v="Parent" data-t="Parent">Parent</button><button data-v="Other" data-t="Other">Other</button></div></div>
+    <div class="oScroll">
+      <div class="sHead">
+        <div class="oTitle" data-t="Digi MER · Health Assessment">Digi MER · Health Assessment</div>
+        <div class="sLangRow"><span class="sLabel" data-t="Choose your language">Choose your language</span><div class="seg" id="sLang"></div></div>
+      </div>
+      <div class="oSub" data-t="Fill in the policy details and each member, then press Start. Our health advisor asks each question aloud — just tap the answer.">Fill in the policy details and each member, then press Start. Our health advisor asks each question aloud — just tap the answer.</div>
+      <div class="sSection" data-t="Policy details">Policy details</div>
+      <div class="sGrid four">
+        <label class="sField"><span data-t="Proposal number">Proposal number</span><input id="fProposal" autocomplete="off" spellcheck="false"></label>
+        <label class="sField"><span><span data-t="Proposer name">Proposer name</span> <i class="req">*</i></span><input id="fProposer" autocomplete="off"></label>
+        <label class="sField"><span data-t="Proposer date of birth">Proposer date of birth</span><input id="fProposerDob" type="date"></label>
+        <label class="sField"><span data-t="Contact number">Contact number</span><input id="fContact" inputmode="tel" autocomplete="off"></label>
+      </div>
+      <div class="sSection"><span data-t="Members taking the Digi MER">Members taking the Digi MER</span> <span class="sNote" data-t="Up to 4">Up to 4</span></div>
+      <div id="sTabs" role="tablist"></div>
+      <div id="sMembers"></div>
+      <div class="sFor" id="sFor"></div>
+      <div class="sOpts">
+        <label class="chk"><input type="checkbox" id="fVoice" checked> <span data-t="Voice on">Voice on</span></label>
+        <label class="chk"><input type="checkbox" id="fTips" checked> <span data-t="Show health tips">Show health tips</span></label>
+        <span class="sNote" data-t="Answers stay on this device until they are exported.">Answers stay on this device until they are exported.</span>
+      </div>
+      <div id="sSession"></div>
+      <div id="sInstall"></div>
     </div>
-    <div class="sOpts">
-      <label class="chk"><input type="checkbox" id="fVoice" checked> <span data-t="Voice on">Voice on</span></label>
-      <label class="chk"><input type="checkbox" id="fTips" checked> <span data-t="Show health tips">Show health tips</span></label>
-      <span class="sNote" data-t="Answers stay on this device until they are exported.">Answers stay on this device until they are exported.</span>
-    </div>
-    <div id="sSession"></div>
-    <div id="sInstall"></div>
     <div class="oActions">
       <button class="nav" id="bWhy" data-t="▶ Why this matters (30 sec)">▶ Why this matters (30 sec)</button>
       <span class="grow"></span>
       <button class="nav" id="bResume" hidden></button>
-      <button class="nav primary big" id="bStart" disabled data-t="Start ▶">Start ▶</button>
+      <button class="nav primary big" id="bStart" disabled>Start ▶</button>
     </div>
   </div>
 
@@ -110,11 +129,41 @@
       <div><div class="oTitle" data-t="Review answers">Review answers</div><div class="oSub" id="rWho"></div></div>
       <div id="rStats"></div>
     </div>
+    <div class="seg" id="rTabs"></div>
     <div id="rList"></div>
     <div class="oActions">
+      <span class="sNote" data-t="Tap Edit to change an answer.">Tap Edit to change an answer.</span>
+      <span class="grow"></span>
+      <button class="nav primary big" id="bToDeclare" data-t="Continue ▶">Continue ▶</button>
+    </div>
+  </div>
+
+  <div id="declare" class="overlay">
+    <div class="oScroll">
+      <div class="oTitle" data-t="Declaration">Declaration</div>
+      <div class="decText" id="decText"></div>
+      <label class="chk decChk"><input type="checkbox" id="decAgree"> <span data-t="I have read the declaration and I agree.">I have read the declaration and I agree.</span></label>
+    </div>
+    <div class="oActions">
+      <button class="nav" id="bDecBack" data-t="◀ Back to review">◀ Back to review</button>
+      <span class="grow"></span>
+      <button class="nav primary big" id="bAgree" disabled data-t="I agree ▶">I agree ▶</button>
+    </div>
+  </div>
+
+  <div id="final" class="overlay">
+    <div class="oScroll">
+      <div class="oTitle" data-t="Thank you! Your health assessment is complete.">Thank you! Your health assessment is complete.</div>
+      <div class="fSub" id="fSub"></div>
+      <div class="sSection" data-t="What happens next">What happens next</div>
+      <ol id="fGuide"></ol>
+      <details id="fTrans"><summary data-t="View the transcript">View the transcript</summary><div id="fTransBody"></div></details>
+    </div>
+    <div class="oActions">
+      <button class="nav" id="bPrint">🖨 <span data-t="Transcript: Print / PDF">Transcript: Print / PDF</span></button>
+      <button class="nav" id="bDownT">⬇ <span data-t="Download transcript">Download transcript</span></button>
       <button class="nav" id="bCsv">⬇ CSV</button>
       <button class="nav" id="bJson">⬇ JSON</button>
-      <button class="nav" id="bPrint">🖨 <span data-t="Print / PDF">Print / PDF</span></button>
       <span class="grow"></span>
       <button class="nav primary" id="bDone" data-t="Finish ▶">Finish ▶</button>
     </div>

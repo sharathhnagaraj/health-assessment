@@ -239,3 +239,144 @@ html.mobile #viewport { bottom: auto; height: 100%; }
   border-radius: 0; box-shadow: -8px 0 24px rgba(52, 64, 90, .08); }
 .mobile.land.ov #mBar, .mobile.land.ov #mBody { grid-column: 1 / -1; }
 
+
+/* ---------- 16-question flow on phones ---------- */
+/* details open: the question card makes way for the details, but the doctor and the body figure stay on screen,
+   in a shorter strip that stays at the top while the details scroll */
+.mobile.det #mBubble { display: none; }
+.mobile.det #mScene { position: sticky; top: -6px; z-index: 4; box-sizing: content-box; padding: 6px 12px 6px; margin: -6px -12px 0;
+  background: linear-gradient(#FFFFFF, #FDF7F6); }
+.mobile #det { position: relative; left: auto; top: auto; width: auto; height: auto; overflow: visible; margin-top: 2px; padding: 0 14px 4px;
+  border-width: 2px; border-radius: 22px; z-index: auto; }
+.mobile .dHead { top: -6px; padding: 12px 0 10px; gap: 10px; border-radius: 22px 22px 0 0; }
+.mobile .dQn { font-size: 12px; padding: 3px 9px; }
+.mobile .dQt { font-size: 18px; }
+.mobile .dAsk { font-size: 16px; }
+.mobile .dSub { display: block; margin: 2px 0 0; font-size: 13px; }
+.mobile .dFor { font-size: 14px; }
+.mobile .chip2 { font-size: 14.5px; padding: 8px 12px; min-height: 40px; }
+.mobile .chips.who .chip2 { font-size: 15px; padding: 10px 14px; width: 100%; }
+.mobile .mForm { padding: 10px 12px 12px; border-radius: 16px; }
+.mobile .mfHead { font-size: 15px; }
+.mobile .mfGrid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.mobile .fxL { font-size: 14px; }
+.mobile .fxH { font-size: 12.5px; }
+.mobile .in { font-size: 16px; height: 44px; }
+.mobile .in.num { width: 104px; }
+.mobile #det .seg button { font-size: 15px; padding: 9px 14px; }
+.mobile .fileBtn { font-size: 14px; padding: 8px 12px; }
+.mobile .dLeft { font-size: 13.5px; padding: 12px 0 8px; }
+.mobile .sSection { font-size: 16px; margin-top: 18px; }
+.mobile .mCard { padding: 10px 12px 12px; border-radius: 16px; }
+.mobile .mHead { font-size: 16px; }
+.mobile .mDel { font-size: 14px; padding: 6px 2px; }
+.mobile .mGrid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.mobile .mGrid .seg button, .mobile #setup .mGrid .seg button { font-size: 15.5px; padding: 8px 16px; border: 2px solid #C9D1DC; border-radius: 999px; }
+.mobile #setup .mGrid .seg { display: flex; flex-wrap: wrap; gap: 6px; border: 0; background: none; border-radius: 0; overflow: visible; }
+.mobile #setup .mGrid .seg button.on { border-color: #34405A; }
+.mobile .overlay .sField input, .mobile .overlay .sField select { font-size: 16px; height: 46px; }
+.mobile #rTabs { display: flex; flex-wrap: wrap; gap: 6px; border: 0; background: none; border-radius: 0; overflow: visible; }
+.mobile #rTabs button { font-size: 14px; padding: 7px 12px; border: 2px solid #C9D1DC; border-radius: 999px; }
+.mobile #rTabs button.on { border-color: #34405A; }
+.mobile .rMember { font-size: 15px; }
+.mobile .decText { font-size: 16px; padding: 14px 16px; }
+.mobile .decChk { font-size: 16px; }
+.mobile .fSub { font-size: 14px; }
+.mobile #fGuide { font-size: 15px; padding-left: 22px; }
+.mobile #fTrans summary { font-size: 15px; }
+.mobile #fTransBody .tr { padding: 10px; font-size: 12px; }
+.mobile #final .oActions .nav, .mobile #declare .oActions .nav { flex: 1 1 auto; }
+.mobile #bDone, .mobile #bAgree, .mobile #bToDeclare { flex: 1 1 100% !important; order: -1; }
+.mobile .overlay .oScroll { overflow: visible; padding-right: 0; }
+.mobile #det .unit { font-size: 14px; }
+.mobile .habit .inRow .in.num { width: 92px; }
+.mobile .habit select.in { flex: 1 1 0; min-width: 0; }
+.mobile #final #bPrint span { display: inline; }
+.mobile .habit select.in { flex: 1 1 100%; order: 3; }
+
+/* who it is for, on a phone: the dropdown takes the full width */
+.mobile.det .dHead { top: calc(var(--sceneH) + 6px); }
+.mobile .whoBar { gap: 6px 10px; }
+.mobile .whoBar .dAsk { font-size: 15px; }
+.mobile .whoBar .dFor { font-size: 14.5px; }
+.mobile .whoSel { flex: 1 1 100%; max-width: none; height: 46px; font-size: 16px; }
+.mobile .whoDel { font-size: 14px; margin-left: auto; padding: 4px 2px; }
+.mobile .whoAdded { font-size: 13px; margin-top: 8px; }
+.mobile .whoGo { font-size: 13.5px; padding: 5px 10px; }
+.mobile .whoHint { font-size: 12.5px; }
+.mobile #bodyTile { position: relative; }
+.mobile .bodyCap { display: none; }   /* the tile is too narrow for a label; the glowing organ says it */
+.mobile .whoBar .dAsk { order: 0; }
+.mobile .whoDel { order: 1; }
+.mobile .whoSel { order: 2; }
+.mobile .mForm.one { padding: 0; border: 0; background: none; margin-top: 12px; }
+.mobile .whoHint { margin-top: 4px; }
+/* typing in the details with the keyboard up: YES / NO and the spoken line step aside (Back and Next stay), and the
+   box being typed in is never left under the doctor strip or the question title */
+.mobile.kb.det #pCap, .mobile.kb.det #pMain { display: none; }
+.mobile.det #det .in { scroll-margin-top: calc(var(--sceneH) + 84px); scroll-margin-bottom: 44px; }
+.mobile.det .dHead { margin: 0 -14px; padding-left: 14px; padding-right: 14px; border-radius: 0; }
+/* big enough to tap with a thumb */
+.mobile .whoGo { min-height: 40px; padding: 8px 14px; font-size: 14px; }
+.mobile .whoDel { min-height: 40px; padding: 8px 6px; display: inline-flex; align-items: center; }
+
+/* ---------- home screen on a phone ---------- */
+.mobile #setup .oTitle { font-size: 22px; }
+.mobile #setup .oSub { font-size: 14px; }
+.mobile .sHead { display: block; }
+.mobile .sHead .sLangRow { margin-top: 12px; }
+.mobile .sGrid.four { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.mobile .sGrid.four .sField { font-size: 14px; }
+.mobile .sGrid.four .sField input { font-size: 16px; height: 46px; }
+.mobile #sTabs { gap: 5px; }
+.mobile .sTab { flex: 1 1 0; padding: 6px 8px; gap: 6px; border-radius: 12px 12px 0 0; min-height: 48px; }
+.mobile .sTab i { width: 22px; height: 22px; font-size: 12px; }
+.mobile .sTab b { font-size: 12.5px; }
+.mobile .sTab small { font-size: 12px; max-width: 70px; }
+.mobile .sTab.add { flex: 0 0 auto; font-size: 14px; padding: 6px 10px; }
+.mobile #sMembers .mCard.on { border-radius: 0 0 16px 16px; }
+.mobile .mNow { font-size: 12.5px; padding: 3px 10px; }
+.mobile .sFor { font-size: 13.5px; }
+.mobile #bStart { flex: 1 1 100%; white-space: normal; }
+
+/* ---------- who the answer is for, on a phone: a strip of names under the question number ---------- */
+.mobile #mBar { flex-wrap: wrap; row-gap: 4px; }
+.mobile #whoCard { order: 5; flex: 1 1 100%; padding: 6px 8px 8px; border-radius: 14px; box-shadow: none; border-width: 1.5px; }
+.mobile.ov #whoCard { display: none; }
+.mobile .whoTop b { font-size: 11.5px; }
+.mobile .whoAll { font-size: 12.5px; min-height: 30px; }
+.mobile .whoTip { display: none; }
+.mobile #pPeople { flex-direction: row; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+.mobile .ppRow { flex: 1 1 auto; min-height: 42px; border-radius: 999px; padding-right: 6px; gap: 4px; }
+.mobile label.pp { padding: 4px 0 4px 6px; gap: 6px; }
+.mobile .ppDot { width: 20px; height: 20px; border-width: 2.5px; }
+.mobile .ppRow.on .ppDot::after { inset: 3px; }
+.mobile .ppN { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 84px; }
+.mobile .ppR { display: none; }
+.mobile .ppS { font-size: 11.5px; }
+.mobile .ppGo { padding: 3px 6px; border-width: 1.5px; min-height: 30px; }
+.mobile #pPeople[data-n="4"] .ppW, .mobile #pPeople[data-n="3"] .ppW { display: none; }
+.mobile .chipRow { gap: 6px 8px; }
+.mobile .askFor { font-size: 15px; padding: 4px 12px 4px 10px; gap: 6px; }
+.mobile .askFor .afK { font-size: 12px; }
+.mobile .askFor .afR { font-size: 11.5px; padding: 1px 7px; }
+.mobile .forBanner { font-size: 16px; padding: 8px 12px; border-radius: 12px; gap: 2px 8px; }
+.mobile .forBanner span { font-size: 13px; }
+.mobile .forBanner i { font-size: 12px; padding: 1px 8px; }
+.mobile.kb.det #whoCard { display: none; }
+.mobile .dzG { grid-template-columns: minmax(0, 1fr); }
+.mobile .dz { padding: 8px 10px 12px; border-left-width: 5px; }
+.mobile .dzH { font-size: 16px; }
+.mobile .dzNote { font-size: 13px; }
+.mobile .ppL { display: none; }
+.mobile .ppN { max-width: none; }
+.mobile .ppRow { flex: 0 1 auto; }
+.mobile .ppGo { min-width: 30px; background: #E7F5EE; }
+.mobile .ppRow.todo .ppGo { background: #FFF4D6; }
+.mobile .ppRow.det .ppGo { background: #34405A; }
+/* member tabs on a phone: the tick (or number) and the first name; the card below says "Member n" in full */
+.mobile .sTab { flex: 1 1 0; min-width: 0; justify-content: center; padding: 6px 6px; }
+.mobile .sTab b { display: none; }
+.mobile .sTab small { font-size: 13px; font-weight: 700; color: #34405A; max-width: 100%; }
+.mobile .sTab small:empty { display: none; }
+.mobile .sTab.add { flex: 0 0 auto; }
