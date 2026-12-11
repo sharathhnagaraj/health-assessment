@@ -425,3 +425,9 @@ html.mobile #viewport { bottom: auto; height: 100%; }
 .mobile #mBar { row-gap: 2px; }
 .mobile .whoAll { min-height: 30px; margin: -5px 0; }   /* big enough to tap, without making the strip taller */
 .mobile.kb.det:not(.land) #panel { justify-content: flex-end; }   /* keyboard up: Back and Next on the right, under the thumb */
+/* the desktop's left column has nothing left in it on a phone (its cards were moved up top); hidden, so its empty box
+   can never sit over the details and swallow taps on the boxes */
+.mobile #side { display: none !important; }
+/* the tip banner covers only the question-number line: the names under it stay in view and tappable */
+.mobile #tip:not(.open):not(.trying) { bottom: auto; height: 34px; top: 1px; box-sizing: border-box; }
+.mobile #mBar:has(> #tip.show:not(.open):not(.trying)) > #whoCard { visibility: visible; }

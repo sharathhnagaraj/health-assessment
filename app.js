@@ -305,8 +305,14 @@
   function next() {
     if (!run) return;
     const it = run.it;
+    if (isQuestion(it) && it.answer.type === 'measures' && !editing) {
+      // height and weight are optional: Next goes to the next member still blank (forward only), then on
+      const nx = nextMeasure();
+      cutSpeech();
+      return nx == null ? advance() : focusPerson(nx, true);
+    }
     if (isQuestion(it)) {
-      if (curM != null && !personDone(it, curM) && (it.answer.type === 'measures' || byOf(it, curM) === 'Yes')) {
+      if (curM != null && !personDone(it, curM) && it.answer.type !== 'measures' && byOf(it, curM) === 'Yes') {
         markMissing(true);
         $('bNext').classList.remove('shake'); void $('bNext').offsetWidth; $('bNext').classList.add('shake');
         return;
@@ -413,6 +419,8 @@
     return n;
   };
   const measureOk = (m) => { const r = cur.measures[m] || {}; return !!(r.cm && r.kg); };
+  // Q1: the next member after the one on screen whose height or weight is still blank (blank is allowed)
+  const nextMeasure = () => { const el = cur.members.map((_, i) => i); return el.slice(el.indexOf(curM) + 1).find((m) => !measureOk(m)) ?? null; };
   // Every person taking the Digi MER answers every question for themselves: by[m] = 'Yes' | 'No'.
   // `answer` (Yes if anyone said yes) and `who` (the people who said yes) follow from it, for the review and exports.
   const people = (it) => (it.answer.type === 'measures' ? cur.members.map((_, i) => i) : eligibleIdx(it));
@@ -424,7 +432,7 @@
     a.answer = a.who.length ? 'Yes' : el.length && el.every((m) => by[m] === 'No') ? 'No' : null;
   }
   function personDone(it, m) {
-    if (it.answer.type === 'measures') return measureOk(m);
+    if (it.answer.type === 'measures') return true;   // height and weight are optional
     const b = byOf(it, m);
     return b === 'No' || (b === 'Yes' && formOk(it, m));
   }
@@ -448,8 +456,9 @@
     // nothing to move on to until the people chosen have answered
     $('bNext').disabled = g && !curTodo && !todo.length && open.length > 0 && (open.length === people(it).length || open.every((m) => picks.includes(m)));
     let label = !isQuestion(it) ? T('Skip ▶') : editing ? T('Save ▶') : T('Next ▶');
+    if (isQuestion(it) && it.answer.type === 'measures' && !editing && nextMeasure() != null) label = T('Next: {name} ▶', { name: firstName(nextMeasure()) });
     if (isQuestion(it) && !curTodo && !valid(it) && !$('bNext').disabled) {
-      const nx = g ? (todo.length ? [todo[0]] : open) : people(it).filter((m) => !measureOk(m) && m !== curM).slice(0, 1);   // heights and weights: one person at a time
+      const nx = g ? (todo.length ? [todo[0]] : open) : [];
       if (nx.length === 1) label = T('Next: {name} ▶', { name: firstName(nx[0]) });
       else if (nx.length > 1) label = T('Next: {n} people ▶', { n: nx.length });
     }
@@ -502,7 +511,7 @@
   function goOn(mark) {
     const it = run.it;
     if (it.answer.type === 'measures') {
-      const m = people(it).find((x) => !measureOk(x));
+      const m = nextMeasure();
       return m == null ? advance() : focusPerson(m, true);
     }
     const todo = detailsTodo(it).filter((m) => m !== curM);
@@ -764,12 +773,12 @@
       const r = cur.measures[m] || {}, ft = r.unit === 'ft';
       return `<div class="mForm meas one" data-m="${m}">
         <div class="mfGrid">
-          <div class="fx" data-fx="height"><div class="fxL">${esc(T('Height'))} <i class="req">*</i></div>
+          <div class="fx" data-fx="height"><div class="fxL">${esc(T('Height'))} <span class="optTag">${esc(T('Optional'))}</span></div>
             <div class="inRow">${ft ? `<input class="in num" type="number" inputmode="numeric" data-m="${m}" data-f="h" data-k="ft" value="${esc(r.ft)}" placeholder="5"><span class="unit">ft</span>
               <input class="in num" type="number" inputmode="numeric" data-m="${m}" data-f="h" data-k="in" value="${esc(r.in)}" placeholder="3"><span class="unit">in</span>`
               : `<input class="in num" type="number" inputmode="decimal" data-m="${m}" data-f="h" data-k="cm" value="${esc(r.cm)}" placeholder="160"><span class="unit">cm</span>`}
               <div class="seg">${[['cm', 'cm'], ['ft', T('feet / inches')]].map(([u, l]) => `<button data-m="${m}" data-f="h" data-k="unit" data-o="${u}" class="${(r.unit || 'cm') === u ? 'on' : ''}">${esc(l)}</button>`).join('')}</div></div></div>
-          <div class="fx" data-fx="weight"><div class="fxL">${esc(T('Weight'))} <i class="req">*</i></div>
+          <div class="fx" data-fx="weight"><div class="fxL">${esc(T('Weight'))} <span class="optTag">${esc(T('Optional'))}</span></div>
             <div class="inRow"><input class="in num" type="number" inputmode="decimal" data-m="${m}" data-f="w" data-k="kg" value="${esc(r.kg)}" placeholder="62"><span class="unit">kg</span></div></div>
         </div></div>`;
     }).join('');
@@ -792,8 +801,11 @@
     if (!run || !cur || !$('det').classList.contains('show')) { $('dLeft').textContent = ''; return; }
     const it = run.it;
     let n = 0;
-    if (it.answer.type === 'measures') { const r = cur.measures[curM] || {}; n = (r.cm ? 0 : 1) + (r.kg ? 0 : 1); }
-    else n = byOf(it, curM) === 'Yes' ? missingCount(it, curM) : 0;
+    if (it.answer.type === 'measures') {   // optional: a tick once both are in, otherwise nothing
+      const r = cur.measures[curM] || {};
+      $('dLeft').textContent = r.cm && r.kg ? '✓ ' + T('All filled in') : ''; $('dLeft').classList.add('ok'); markPeople(); return;
+    }
+    n = byOf(it, curM) === 'Yes' ? missingCount(it, curM) : 0;
     $('dLeft').textContent = n ? T('{n} still to fill in', { n }) : '✓ ' + T('All filled in');
     $('dLeft').classList.toggle('ok', !n);
     markPeople();
@@ -805,6 +817,7 @@
     $('det').querySelectorAll('.fx').forEach((el) => el.classList.remove('bad'));
     if (!on) return;
     if (it.answer.type === 'measures') {
+      if (on !== 'force') return;   // optional: never marked
       cur.members.forEach((_, m) => { const r = cur.measures[m] || {};
         const card = $('det').querySelector(`.mForm[data-m="${m}"]`); if (!card) return;
         if (!r.cm) card.querySelector('[data-fx="height"]').classList.add('bad');
@@ -1366,7 +1379,9 @@
 
   // ---------- progress, reactions and help ----------
   const STEPS = [['Basic details', 1, 1], ['Medical history', 2, 13], ['Medicines & lifestyle', 14, 16], ['Review & declaration', 99, 99]];
-  const answeredQ = (it) => people(it).every((m) => (it.answer.type === 'measures' ? measureOk(m) : !!byOf(it, m)));
+  const answeredQ = (it) => (it.answer.type === 'measures'
+    ? people(it).every(measureOk) || flow.indexOf(D.items.indexOf(it)) < cur.pos   // optional: done once passed
+    : people(it).every((m) => !!byOf(it, m)));
   function drawProgress() {
     $('progress').style.display = cur && mode === 'q' ? '' : 'none';
     if (!cur || mode !== 'q') return;

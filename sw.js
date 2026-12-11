@@ -2,7 +2,7 @@
 // it plays, and the app asks for all clips of the chosen language when an assessment starts. Pages and scripts come
 // from the network when online (so updates show up at once) and from the saved copy when offline.
 // Change VERSION whenever the app is published again (deploy.sh does this).
-const VERSION = 'ha-20261211-161612';
+const VERSION = 'ha-20261211-163207';
 const CORE = ['./', 'index.html', 'app.css', 'mobile.css', 'app.js', 'lib/stage.css', 'lib/stage.js', 'lib/icons.js', 'lib/bodymap.js',
   'lib/abhi_logo.png', 'data/questions.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
 
